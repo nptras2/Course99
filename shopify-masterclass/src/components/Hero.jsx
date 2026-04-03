@@ -9,6 +9,205 @@ const phrases = [
   "Without Coding"
 ];
 
+const FuturisticStoreDesktopUI = () => (
+  // Scale 1280px layout into the 700px container
+  <div className="w-[1280px] h-[800px] origin-top-left scale-[0.546] bg-[#FCFBF9] flex flex-col font-sans select-none pointer-events-none text-[#2C2C2C] relative">
+    {/* Navbar */}
+    <div className="flex justify-between items-center px-12 py-6 border-b border-[#E8E1DA] bg-white/80 backdrop-blur-md sticky top-0 z-50">
+      <div className="flex items-center gap-3">
+        <div className="w-8 h-8 rounded-full bg-[#D4A373] shadow-[0_0_15px_rgba(212,163,115,0.3)]" />
+        <div className="text-2xl font-black tracking-widest text-[#2C2C2C]">V E L V E T</div>
+      </div>
+      <div className="flex gap-10 font-bold text-[#2C2C2C]/70 text-sm tracking-widest uppercase">
+        <span className="text-[#D4A373]">Home</span>
+        <span>Skincare</span>
+        <span>Best Sellers</span>
+        <span>About</span>
+      </div>
+      <div className="flex gap-4 items-center">
+        <div className="text-sm font-bold tracking-widest uppercase">Cart (2)</div>
+        <div className="w-10 h-10 bg-[#E8E1DA]/50 rounded-full flex items-center justify-center">
+           <LayoutTemplate className="w-5 h-5 text-[#2C2C2C]" />
+        </div>
+      </div>
+    </div>
+
+    {/* Hero Section */}
+    <div className="relative w-full py-32 flex flex-col items-center justify-center border-b border-[#E8E1DA] overflow-hidden">
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#E5989B]/10 rounded-full blur-[100px]" />
+      <div className="text-sm font-bold tracking-[0.3em] text-[#D4A373] mb-6 uppercase border border-[#D4A373]/30 px-6 py-2 rounded-full bg-[#D4A373]/5 backdrop-blur-sm">
+        The Signature Collection
+      </div>
+      <h1 className="text-7xl font-black text-center leading-[1.1] tracking-tight text-[#1A1A1A] mb-8 relative z-10 max-w-4xl">
+        Pure Elegance in <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#D4A373] to-[#E5989B]">Every Drop.</span>
+      </h1>
+      <p className="text-xl text-[#2C2C2C]/60 text-center max-w-2xl mb-12 relative z-10 font-medium">
+        Discover award-winning formulas designed to glow from within. Beautifully crafted for your daily rituals.
+      </p>
+      <div className="flex gap-6 relative z-10">
+        <div className="px-10 py-5 bg-[#D4A373] text-white rounded-full font-black text-lg tracking-wider shadow-[0_10px_30px_rgba(212,163,115,0.3)]">
+          SHOP THE GLOW
+        </div>
+        <div className="px-10 py-5 border border-[#2C2C2C]/10 rounded-full font-bold text-lg tracking-wider bg-white/50 backdrop-blur-sm">
+          EXPLORE
+        </div>
+      </div>
+    </div>
+
+    {/* Product Grid */}
+    <div className="px-12 py-20 bg-[#F5F2EF] flex-1">
+      <div className="flex justify-between items-end mb-12">
+        <h2 className="text-3xl font-black tracking-widest uppercase text-[#1A1A1A]">Curated For You</h2>
+        <div className="text-sm font-bold text-[#D4A373] tracking-widest uppercase flex items-center gap-2">
+          View All <ArrowRight className="w-4 h-4" />
+        </div>
+      </div>
+      <div className="grid grid-cols-4 gap-8">
+        {[
+          { name: "Luminous Serum", price: "₹3,499", img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=400" },
+          { name: "Velvet Matte", price: "₹1,899", img: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?q=80&w=400" },
+          { name: "Aura Essence", price: "₹4,299", img: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?q=80&w=400" },
+          { name: "Silk Primer", price: "₹2,299", img: "https://images.unsplash.com/photo-1599305090598-fe179d501227?q=80&w=400" },
+        ].map((item, i) => (
+          <div key={i} className="flex flex-col gap-4 group">
+            <div className="aspect-[4/5] rounded-2xl bg-white overflow-hidden relative border border-[#E8E1DA] group-hover:border-[#D4A373]/50 transition-colors shadow-sm">
+              <img src={item.img} className="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-all duration-700" />
+              <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-white/90 to-transparent translate-y-1/2 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300">
+                <div className="w-full py-3 bg-[#1A1A1A] text-white text-center font-bold tracking-widest text-sm rounded-lg">
+                  QUICK ADD
+                </div>
+              </div>
+            </div>
+            <div>
+               <div className="text-lg font-bold tracking-wider text-[#1A1A1A]">{item.name}</div>
+               <div className="text-[#D4A373] font-bold mt-1">{item.price}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+);
+
+const FuturisticStoreMobileUI = () => (
+  <div className="w-full h-full bg-[#FCFBF9] flex flex-col font-sans select-none pointer-events-none text-[#2C2C2C] relative">
+    
+    {/* Floating Notification Popup */}
+    <motion.div 
+      animate={{ y: [-60, 10, 10, 10, -60], opacity: [0, 1, 1, 1, 0] }}
+      transition={{ duration: 6, ease: "easeInOut", repeat: Infinity, repeatDelay: 2 }}
+      className="absolute top-4 left-3 right-3 bg-white/95 backdrop-blur-xl border border-[#E8E1DA] rounded-2xl p-3 z-50 flex items-center gap-3 shadow-[0_10px_30px_rgba(0,0,0,0.05)]"
+    >
+       <div className="w-8 h-8 bg-[#D4A373]/10 rounded-xl flex items-center justify-center text-sm shadow-sm border border-[#D4A373]/20">
+          🛍️
+       </div>
+       <div className="flex flex-col">
+          <div className="text-xs font-black text-[#D4A373] leading-tight">Order Received</div>
+          <div className="text-[9px] text-[#2C2C2C]/50">Just now via Stripe</div>
+       </div>
+    </motion.div>
+
+    {/* Header */}
+    <div className="pt-10 pb-4 px-5 flex justify-between items-center bg-white/90 backdrop-blur-md z-40 relative border-b border-[#E8E1DA]">
+       <div className="flex gap-2 items-center">
+          <div className="w-5 h-5 bg-[#D4A373] rounded-full shadow-sm" />
+          <div className="text-sm font-black tracking-widest text-[#1A1A1A]">V E L V E T</div>
+       </div>
+       <div className="w-8 h-8 rounded-full flex justify-center items-center relative">
+          <div className="absolute top-1 right-1 w-2 h-2 bg-[#D4A373] rounded-full animate-pulse" />
+          <LayoutTemplate className="w-5 h-5 text-[#1A1A1A]" />
+       </div>
+    </div>
+
+    {/* Scrollable Body */}
+    <motion.div className="flex-1 overflow-hidden relative">
+       {/* Inner scroll container */}
+       <motion.div 
+         className="p-4 flex flex-col gap-6"
+         animate={{ y: [0, -250, 0] }}
+         transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+       >
+          {/* Main Product Feature */}
+          <div className="w-full aspect-[4/5] bg-white rounded-3xl relative overflow-hidden border border-[#E8E1DA] shadow-sm">
+             <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=400&auto=format&fit=crop" className="absolute inset-0 w-full h-full object-cover opacity-90" />
+             <div className="absolute inset-0 bg-gradient-to-t from-white/90 via-white/20 to-transparent" />
+             <div className="absolute bottom-0 inset-x-0 p-5 flex flex-col gap-2">
+                <div className="text-[10px] bg-[#D4A373]/10 text-[#D4A373] border border-[#D4A373]/20 backdrop-blur-md px-3 py-1 rounded-full w-fit font-bold tracking-widest uppercase">Bestseller</div>
+                <div className="text-2xl font-black text-[#1A1A1A] leading-tight">LUMINOUS SERUM</div>
+                <div className="text-lg font-bold text-[#D4A373] mb-2">₹3,499</div>
+                <div className="w-full py-3.5 bg-[#1A1A1A] rounded-xl flex justify-center items-center text-white font-black tracking-widest text-xs shadow-md">
+                   ADD TO CART
+                </div>
+             </div>
+          </div>
+
+          {/* Mini Grid */}
+          <div className="grid grid-cols-2 gap-3">
+             <div className="aspect-[3/4] bg-white rounded-2xl border border-[#E8E1DA] overflow-hidden relative shadow-sm">
+                <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?q=80&w=300&auto=format&fit=crop" className="w-full h-full object-cover opacity-90" />
+                <div className="absolute bottom-2 left-2 text-[10px] font-bold text-[#1A1A1A] bg-white/80 px-2 py-0.5 rounded backdrop-blur-sm">Velvet Matte</div>
+             </div>
+             <div className="aspect-[3/4] bg-white rounded-2xl border border-[#E8E1DA] overflow-hidden relative shadow-sm">
+                <img src="https://images.unsplash.com/photo-1599305090598-fe179d501227?q=80&w=300&auto=format&fit=crop" className="w-full h-full object-cover opacity-90" />
+                <div className="absolute bottom-2 left-2 text-[10px] font-bold text-[#1A1A1A] bg-white/80 px-2 py-0.5 rounded backdrop-blur-sm">Silk Primer</div>
+             </div>
+          </div>
+       </motion.div>
+    </motion.div>
+  </div>
+);
+
+const DesktopMockup = () => (
+  // Sized up and super glowing
+  <div className="relative w-[700px] h-[450px] bg-[#0a0a0a] rounded-t-2xl rounded-b-md border border-brand-primary/30 shadow-[0_0_50px_rgba(199,211,79,0.15)] flex flex-col overflow-hidden ring-1 ring-white/10">
+    {/* Inner glow */}
+    <div className="absolute inset-0 shadow-[inset_0_0_100px_rgba(199,211,79,0.05)] pointer-events-none z-40" />
+    
+    {/* Mac-like Header */}
+    <div className="flex items-center gap-2 px-5 py-4 bg-[#111] border-b border-brand-primary/20 shadow-sm relative z-30">
+      <div className="w-3 h-3 rounded-full bg-red-500/80" />
+      <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
+      <div className="w-3 h-3 rounded-full bg-green-500/80" />
+      <div className="mx-auto w-1/3 h-2 bg-white/5 rounded-full" />
+    </div>
+    
+    {/* Screen Body */}
+    <div className="flex-1 overflow-hidden relative bg-[#050505]">
+       <motion.div 
+         animate={{ y: ["0%", "-30%"] }} 
+         transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
+         className="w-full"
+       >
+         <FuturisticStoreDesktopUI />
+       </motion.div>
+    </div>
+    
+    {/* Laptop base hint */}
+    <div className="h-3 bg-[#111] w-full border-t border-brand-primary/20 relative z-30 flex justify-center">
+       <div className="w-32 h-1.5 bg-[#0a0a0a] rounded-b-md" />
+    </div>
+  </div>
+);
+
+const MobileMockup = () => (
+  <motion.div 
+    animate={{ y: [-15, 15, -15] }}
+    transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+    className="relative w-[240px] h-[500px] bg-black rounded-[40px] border-[6px] border-[#1a1a1a] shadow-[0_30px_80px_rgba(0,0,0,0.9),0_0_40px_rgba(199,211,79,0.2)] flex flex-col overflow-hidden ring-1 ring-brand-primary/30 z-30"
+  >
+    {/* Fake Display Outline */}
+    <div className="absolute inset-0 rounded-[34px] border-[4px] border-black pointer-events-none z-30" />
+    {/* Fake Notch */}
+    <div className="absolute top-0 inset-x-0 h-6 bg-black w-[45%] mx-auto rounded-b-[14px] z-50 flex justify-center items-end pb-1.5 ">
+      <div className="w-10 h-1 bg-[#222] rounded-full" />
+    </div>
+    {/* Screen Internal UI */}
+    <div className="flex-1 overflow-hidden relative bg-[#050505] rounded-[30px]">
+       <FuturisticStoreMobileUI />
+    </div>
+  </motion.div>
+);
+
 export default function Hero() {
   // Typing Effect State
   const [text, setText] = useState("");
@@ -111,10 +310,10 @@ export default function Hero() {
         />
       ))}
       
-      <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-16 lg:gap-24 relative z-10 w-full mt-10">
+      <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-16 lg:gap-12 relative z-10 w-full mt-10">
         
         {/* Left Content */}
-        <div className="flex-1 w-full text-center lg:text-left relative z-10 flex flex-col justify-center">
+        <div className="w-full lg:w-[45%] text-center lg:text-left relative z-10 flex flex-col justify-center shrink-0">
           <motion.div 
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
@@ -128,11 +327,11 @@ export default function Hero() {
               Premium Masterclass
             </motion.div>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[68px] font-black leading-tight tracking-tight text-white mb-6">
+            <h1 className="text-4xl sm:text-5xl md:text-[52px] lg:text-[54px] xl:text-[64px] font-black leading-tight tracking-tight text-white mb-6">
               Build
               <br />
               <div className="min-h-[1.5em] sm:min-h-[1.2em] flex items-start justify-center lg:justify-start pt-2">
-                <span className="text-brand-primary drop-shadow-[0_0_25px_rgba(199,211,79,0.3)] bg-gradient-to-r from-brand-primary to-[#e5f073] bg-clip-text text-transparent break-words max-w-full">
+                <span className="text-brand-primary drop-shadow-[0_0_25px_rgba(199,211,79,0.3)] bg-gradient-to-r from-brand-primary to-[#e5f073] bg-clip-text text-transparent whitespace-nowrap">
                   {text}
                 </span>
                 <motion.span 
@@ -216,106 +415,67 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* Right 3D Live UI Mockup */}
+        {/* Right 3D Dual-Device Mockup */}
         <motion.div 
-          initial={{ opacity: 0, scale: 0.8, rotateY: -15 }}
+          initial={{ opacity: 0, scale: 0.9, rotateY: -10 }}
           animate={{ opacity: 1, scale: 1, rotateY: 0 }}
           transition={{ duration: 1, type: "spring", bounce: 0.4 }}
-          className="flex-1 w-full max-w-[550px] relative mt-16 lg:mt-0 perspective-[1200px]"
+          className="w-full lg:w-[52%] relative mt-16 md:mt-24 lg:mt-0 perspective-[1500px] group flex justify-center lg:justify-end shrink-0"
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
         >
-          {/* External animated gradient border */}
-          <div className="absolute -inset-1 bg-gradient-to-r from-brand-primary via-brand-teal to-brand-primary rounded-[2.5rem] opacity-30 blur-md group-hover:opacity-70 transition duration-1000 animate-pulse" />
+          {/* External ambient glow */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-gradient-to-tr from-brand-primary/10 via-brand-teal/5 to-transparent rounded-full blur-[100px] opacity-60 group-hover:opacity-100 transition duration-700 pointer-events-none" />
 
-          {/* Wrapper for 3D tilt */}
+          {/* Wrapper handling the 3D tilt */}
           <motion.div 
             style={{ 
               rotateX, 
               rotateY,
               transformStyle: "preserve-3d"
             }}
-            className="relative rounded-[2.5rem] bg-[#0f140f]/80 backdrop-blur-3xl p-3 shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10 group h-[600px] flex flex-col"
+            className="relative w-full h-[450px] md:h-[550px] flex justify-center lg:justify-end items-center"
           >
+            {/* Desktop Mockup (Hidden on mobile entirely) */}
+            <div className="hidden md:block absolute transition-transform duration-500 group-hover:scale-[1.02] right-0 md:right-4 top-4">
+              {/* Glow border for Desktop */}
+              <div className="absolute -inset-2 bg-gradient-to-b from-brand-primary/20 to-transparent rounded-[1.5rem] opacity-30 blur-md pointer-events-none" />
+              <DesktopMockup />
+            </div>
+
+            {/* Reflection Effect */}
+            <div className="hidden md:block absolute bottom-[-50px] md:bottom-[-20px] right-0 w-[500px] h-[100px] bg-gradient-to-t from-transparent to-brand-primary/20 blur-[30px] transform skew-x-[-20deg] opacity-70 pointer-events-none" />
+
+            {/* Mobile Mockup (Stacked right for MD, centered solely for Mobile) */}
+            <div 
+              style={{ transform: "translateZ(80px)" }} 
+              className="absolute inset-x-0 mx-auto w-fit md:inset-auto md:w-auto md:right-4 md:-bottom-2 z-20 flex justify-center transition-transform duration-500 group-hover:scale-[1.05] rotate-0 md:rotate-[8deg]"
+            >
+              {/* Glow border for Mobile */}
+              <div className="absolute -inset-1 bg-gradient-to-t from-brand-primary/40 to-transparent rounded-[32px] opacity-40 blur-lg pointer-events-none" />
+              <MobileMockup />
+            </div>
             
             {/* Live Badge */}
             <div 
-              style={{ transform: "translateZ(30px)" }}
-              className="absolute -top-4 -right-4 bg-black border border-white/20 text-white text-[10px] font-bold tracking-widest px-4 py-2 rounded-full z-50 flex items-center gap-2 shadow-2xl"
+              style={{ transform: "translateZ(150px)" }}
+              className="absolute top-2 right-2 md:top-4 md:right-8 bg-black/90 backdrop-blur-md border border-brand-primary/30 text-white text-[10px] md:text-xs font-bold tracking-widest px-5 py-2.5 rounded-full z-50 flex items-center gap-2 shadow-[0_10px_30px_rgba(199,211,79,0.3)]"
             >
-              <div className="w-2 h-2 rounded-full bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.8)] animate-pulse" />
+              <div className="w-2.5 h-2.5 rounded-full bg-red-500 shadow-[0_0_15px_rgba(239,68,68,0.9)] animate-pulse" />
               LIVE PREVIEW
-            </div>
-
-            {/* Fake Website Browser Header */}
-            <div className="flex items-center gap-2 px-4 py-3 bg-white/5 rounded-t-[2rem] border-b border-white/10">
-              <div className="flex gap-1.5">
-                <div className="w-3 h-3 rounded-full bg-red-500/80" />
-                <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-                <div className="w-3 h-3 rounded-full bg-green-500/80" />
-              </div>
-              <div className="mx-auto w-1/2 h-5 bg-white/5 rounded-full flex items-center justify-center border border-white/5">
-                <span className="text-[9px] text-white/30 tracking-widest font-mono">localhost:3000</span>
-              </div>
-            </div>
-
-            {/* Fake Website Content Area with Auto Scroll */}
-            <div className="flex-1 relative overflow-hidden bg-[#fafafa] rounded-b-[2rem]">
-               
-               {/* Website Navbar */}
-               <div className="absolute top-0 left-0 right-0 h-14 bg-white/80 backdrop-blur-md border-b border-black/5 z-20 flex items-center justify-between px-6">
-                 <div className="w-20 h-4 bg-gray-200 rounded-full" />
-                 <div className="flex gap-3">
-                   <div className="w-8 h-2 bg-gray-200 rounded-full" />
-                   <div className="w-8 h-2 bg-gray-200 rounded-full" />
-                   <div className="w-8 h-2 bg-gray-200 rounded-full" />
-                 </div>
-               </div>
-
-               {/* Scrolling Body */}
-               <motion.div 
-                 className="pt-20 px-6 pb-6 space-y-6"
-                 animate={{ y: [0, -350, 0] }}
-                 transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-               >
-                 {/* Hero block inside fake web */}
-                 <div className="w-full aspect-[21/9] bg-gradient-to-br from-gray-200 to-gray-100 rounded-2xl flex items-center justify-center shadow-inner">
-                   <div className="w-12 h-12 bg-white rounded-full shadow-md flex items-center justify-center">
-                     <MonitorSmartphone className="text-gray-400 w-6 h-6" />
-                   </div>
-                 </div>
-
-                 <div className="flex gap-4 items-center">
-                   <div className="flex-1 space-y-3">
-                     <div className="w-3/4 h-6 bg-gray-200 rounded-md" />
-                     <div className="w-1/2 h-3 bg-gray-100 rounded-md" />
-                     <div className="w-5/6 h-3 bg-gray-100 rounded-md" />
-                   </div>
-                   <div className="w-24 h-24 bg-gray-100 rounded-2xl flex-shrink-0 flex items-center justify-center">
-                      <LayoutTemplate className="text-gray-300 w-8 h-8" />
-                   </div>
-                 </div>
-
-                 {/* Grid of items */}
-                 <div className="grid grid-cols-2 gap-4">
-                   {[1, 2, 3, 4].map(i => (
-                     <div key={i} className="aspect-square bg-gray-100 rounded-2xl border border-gray-200" />
-                   ))}
-                 </div>
-               </motion.div>
             </div>
 
             {/* Floating Glass Overlay Info */}
             <motion.div 
-              style={{ transform: "translateZ(50px)" }}
-              className="absolute -bottom-8 -left-8 bg-white/10 backdrop-blur-xl border border-white/20 p-5 rounded-2xl shadow-2xl flex items-center gap-4 w-[110%] md:w-auto md:max-w-[320px]"
+              style={{ transform: "translateZ(100px)" }}
+              className="absolute -bottom-2 -left-2 md:bottom-12 md:-left-4 bg-white/10 backdrop-blur-xl border border-white/20 p-3 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] flex items-center gap-3 w-max max-w-[280px] z-30 group-hover:border-white/40 transition-colors"
             >
-              <div className="w-12 h-12 bg-brand-primary rounded-xl flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(199,211,79,0.5)]">
-                 <Zap className="text-brand-darkest w-6 h-6 fill-brand-darkest" />
+              <div className="w-8 h-8 md:w-10 md:h-10 bg-brand-primary rounded-xl flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(199,211,79,0.5)]">
+                 <Zap className="text-brand-darkest w-4 h-4 md:w-5 md:h-5 fill-brand-darkest" />
               </div>
-              <div>
-                <h4 className="text-white font-bold text-sm mb-1">Zero Coding Required</h4>
-                <p className="text-white/60 text-xs">Design premium stores effortlessly matching world-class standards.</p>
+              <div className="pr-1">
+                <h4 className="text-white font-bold text-[10px] md:text-[11px] mb-0.5 leading-tight bg-gradient-to-r from-white to-white/70 bg-clip-text text-transparent">Built in under 2 hours without coding</h4>
+                <p className="text-white/60 text-[8px] md:text-[9px] leading-tight">Design premium stores effortlessly.</p>
               </div>
             </motion.div>
 

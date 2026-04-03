@@ -38,20 +38,20 @@ export default function ThemeShowcase() {
   const scrollSpeed2 = row2.length * 4;
 
   return (
-    <section className="py-24 bg-brand-bg relative overflow-hidden flex flex-col items-center">
+    <section className="pt-10 pb-24 bg-brand-bg relative overflow-hidden flex flex-col items-center">
       
       {/* Background Ambient Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-primary/5 rounded-full blur-[100px] pointer-events-none" />
 
       {/* Header */}
-      <div className="text-center mb-16 relative z-10 px-4">
+      <div className="text-center mb-16 relative z-10 px-4 mt-8">
         <motion.h2 
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="text-3xl md:text-4xl lg:text-5xl font-black text-brand-darkest mb-4 tracking-tight"
         >
-          Shopify & <span className="text-brand-primary drop-shadow-sm">AI Tutorial</span>
+          Premium Themes <span className="text-brand-primary drop-shadow-sm">Included</span>
         </motion.h2>
         <motion.p 
           initial={{ opacity: 0 }}
@@ -60,7 +60,7 @@ export default function ThemeShowcase() {
           transition={{ delay: 0.2 }}
           className="text-base md:text-lg text-brand-dark/70 font-medium max-w-3xl mx-auto"
         >
-          I'll Teach You How To Make Ecommerce Websites On Shopify Using Themes Or Manually From Scratch
+          Get instant access to a vast library of high-converting Shopify themes used by world-class brands.
         </motion.p>
       </div>
 

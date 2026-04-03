@@ -18,10 +18,10 @@ function App() {
       <Marquee />
       <Benefits />
       <ThemeShowcase />
-      <ClientAcquisition />
       <ToolsMastery />
-      <Pricing />
       <PaymentProcess />
+      <ClientAcquisition />
+      <Pricing />
       <Footer />
     </main>
   )
