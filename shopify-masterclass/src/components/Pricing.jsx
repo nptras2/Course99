@@ -131,7 +131,7 @@ export default function Pricing() {
                  transition={{ duration: 0.5, delay: 0.4 }}
                  className="text-white/30 font-medium text-lg md:text-xl line-through decoration-red-500/50 decoration-2 mb-1"
               >
-                 ₹500
+                 ₹499
               </motion.span>
               
               <motion.div 

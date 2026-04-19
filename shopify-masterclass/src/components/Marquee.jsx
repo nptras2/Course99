@@ -1,5 +1,5 @@
 export default function Marquee() {
-  const text = "WATCH THIS BEFORE YOU DOWNLOAD";
+  const text = "FOLLOW THESE STEPS TO GET INSTANT ACCESS";
   
   return (
     <div className="relative flex overflow-x-hidden bg-brand-secondary text-white py-4 -rotate-2 scale-105 transform-gpu shadow-xl z-20 border-y-4 border-[#5a7a1b]">

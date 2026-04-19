@@ -2,12 +2,12 @@ import { useState, useEffect } from 'react';
 import { Clock } from 'lucide-react';
 
 export default function UrgencyBar() {
-  const [timeLeft, setTimeLeft] = useState(15 * 60);
+  const [timeLeft, setTimeLeft] = useState(10 * 60);
 
   useEffect(() => {
     const timer = setInterval(() => {
       setTimeLeft((prev) => {
-        if (prev <= 1) return 15 * 60; // Auto reset to 15 mins
+        if (prev <= 1) return 10 * 60; // Auto reset to 10 mins
         return prev - 1;
       });
     }, 1000);
@@ -25,12 +25,7 @@ export default function UrgencyBar() {
           <div className="bg-red-600/20 text-red-500 rounded-full w-8 h-8 flex items-center justify-center border border-red-500/30">
             <span className="animate-pulse">🔥</span>
           </div>
-          <div>
-            <p className="font-bold text-lg leading-tight">Only 27 Seats Left</p>
-            <p className="text-xs text-brand-primary hidden md:block opacity-80 uppercase tracking-wider">
-              BATCH FILLING FAST &mdash; INSTANT ACCESS
-            </p>
-          </div>
+          <p className="font-bold text-lg leading-tight uppercase tracking-wide">Limited Time Offer</p>
         </div>
 
         {/* Right side: Timer */}

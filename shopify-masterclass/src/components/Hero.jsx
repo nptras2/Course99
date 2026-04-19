@@ -9,78 +9,123 @@ const phrases = [
   "Without Coding"
 ];
 
+const PREMIUM_PRODUCTS = [
+  { 
+    name: "Apex Minimalist Watch", 
+    price: "₹4,999", 
+    oldPrice: "₹9,999", 
+    img: "/mockup-assets/watch.png", 
+    badge: "Best Seller",
+    tag: "Luxury"
+  },
+  { 
+    name: "Aura Noise-Canceling Pods", 
+    price: "₹2,499", 
+    oldPrice: "₹4,999", 
+    img: "/mockup-assets/earbuds.png", 
+    badge: "50% OFF",
+    tag: "Audio"
+  },
+  { 
+    name: "Nomad Leather Backpack", 
+    price: "₹3,299", 
+    oldPrice: "₹6,499", 
+    img: "/mockup-assets/backpack.png", 
+    badge: "Limited Stock",
+    tag: "Travel"
+  },
+  { 
+    name: "Vanguard Urban Sneaker", 
+    price: "₹1,899", 
+    oldPrice: "₹3,799", 
+    img: "/mockup-assets/sneaker.png", 
+    badge: "New Arrival",
+    tag: "Fashion"
+  },
+];
+
 const FuturisticStoreDesktopUI = () => (
-  // Scale 1280px layout into the 700px container
-  <div className="w-[1280px] h-[800px] origin-top-left scale-[0.546] bg-[#FCFBF9] flex flex-col font-sans select-none pointer-events-none text-[#2C2C2C] relative">
-    {/* Navbar */}
-    <div className="flex justify-between items-center px-12 py-6 border-b border-[#E8E1DA] bg-white/80 backdrop-blur-md sticky top-0 z-50">
+  <div className="w-[1280px] h-[800px] origin-top-left scale-[0.546] bg-white flex flex-col font-sans select-none pointer-events-none text-[#1a1a1a] relative">
+    {/* Clean Shopify Navbar */}
+    <div className="flex justify-between items-center px-12 py-5 border-b border-gray-100 bg-white/90 backdrop-blur-xl sticky top-0 z-50">
       <div className="flex items-center gap-3">
-        <div className="w-8 h-8 rounded-full bg-[#D4A373] shadow-[0_0_15px_rgba(212,163,115,0.3)]" />
-        <div className="text-2xl font-black tracking-widest text-[#2C2C2C]">V E L V E T</div>
+        <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-primary to-brand-teal flex items-center justify-center text-brand-darkest font-black text-xl shadow-lg shadow-brand-primary/20">S</div>
+        <div className="text-2xl font-black tracking-tight text-[#1a1a1a]">course.qzz.io</div>
       </div>
-      <div className="flex gap-10 font-bold text-[#2C2C2C]/70 text-sm tracking-widest uppercase">
-        <span className="text-[#D4A373]">Home</span>
-        <span>Skincare</span>
-        <span>Best Sellers</span>
-        <span>About</span>
+      <div className="flex gap-10 font-bold text-gray-400 text-sm tracking-wide uppercase">
+        <span className="text-brand-primary font-black border-b-2 border-brand-primary pb-1">Home</span>
+        <span className="hover:text-[#1a1a1a] transition-colors">Shop</span>
+        <span className="hover:text-[#1a1a1a] transition-colors">Collections</span>
+        <span className="hover:text-[#1a1a1a] transition-colors">Contact</span>
       </div>
-      <div className="flex gap-4 items-center">
-        <div className="text-sm font-bold tracking-widest uppercase">Cart (2)</div>
-        <div className="w-10 h-10 bg-[#E8E1DA]/50 rounded-full flex items-center justify-center">
-           <LayoutTemplate className="w-5 h-5 text-[#2C2C2C]" />
+      <div className="flex gap-6 items-center">
+        <div className="relative">
+          <div className="absolute -top-2 -right-2 w-5 h-5 bg-brand-primary text-brand-darkest flex items-center justify-center rounded-full text-[10px] font-black shadow-sm">2</div>
+          <Zap className="w-6 h-6 text-gray-800" />
+        </div>
+        <div className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center">
+           <div className="w-5 h-5 border-2 border-gray-300 rounded-full" />
         </div>
       </div>
     </div>
 
-    {/* Hero Section */}
-    <div className="relative w-full py-32 flex flex-col items-center justify-center border-b border-[#E8E1DA] overflow-hidden">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#E5989B]/10 rounded-full blur-[100px]" />
-      <div className="text-sm font-bold tracking-[0.3em] text-[#D4A373] mb-6 uppercase border border-[#D4A373]/30 px-6 py-2 rounded-full bg-[#D4A373]/5 backdrop-blur-sm">
-        The Signature Collection
+    {/* Elegant Hero inside screen */}
+    <div className="relative w-full py-24 flex flex-col items-center justify-center bg-gray-50/50 overflow-hidden">
+      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent" />
+      <div className="text-[10px] font-black tracking-[0.4em] text-brand-primary mb-5 uppercase px-4 py-1.5 rounded-full bg-brand-primary/10 border border-brand-primary/20 backdrop-blur-sm">
+        Premium Collection 2024
       </div>
-      <h1 className="text-7xl font-black text-center leading-[1.1] tracking-tight text-[#1A1A1A] mb-8 relative z-10 max-w-4xl">
-        Pure Elegance in <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#D4A373] to-[#E5989B]">Every Drop.</span>
+      <h1 className="text-6xl font-black text-center leading-[1.05] tracking-tight text-[#1a1a1a] mb-6 max-w-3xl">
+        High-End Aesthetics <br/> <span className="text-gray-400">For Your Digital Empire.</span>
       </h1>
-      <p className="text-xl text-[#2C2C2C]/60 text-center max-w-2xl mb-12 relative z-10 font-medium">
-        Discover award-winning formulas designed to glow from within. Beautifully crafted for your daily rituals.
+      <p className="text-lg text-gray-500 text-center max-w-xl mb-10 font-medium">
+        Experience the fusion of minimalist design and high-conversion layouts. Built for the modern entrepreneur.
       </p>
-      <div className="flex gap-6 relative z-10">
-        <div className="px-10 py-5 bg-[#D4A373] text-white rounded-full font-black text-lg tracking-wider shadow-[0_10px_30px_rgba(212,163,115,0.3)]">
-          SHOP THE GLOW
+      <div className="flex gap-4">
+        <div className="px-10 py-5 bg-[#1a1a1a] text-white rounded-xl font-black text-sm tracking-widest uppercase shadow-2xl">
+          Shop Now
         </div>
-        <div className="px-10 py-5 border border-[#2C2C2C]/10 rounded-full font-bold text-lg tracking-wider bg-white/50 backdrop-blur-sm">
-          EXPLORE
+        <div className="px-10 py-5 border-2 border-gray-200 rounded-xl font-bold text-sm tracking-widest uppercase hover:bg-gray-100 transition-colors">
+          View Collections
         </div>
       </div>
     </div>
 
     {/* Product Grid */}
-    <div className="px-12 py-20 bg-[#F5F2EF] flex-1">
-      <div className="flex justify-between items-end mb-12">
-        <h2 className="text-3xl font-black tracking-widest uppercase text-[#1A1A1A]">Curated For You</h2>
-        <div className="text-sm font-bold text-[#D4A373] tracking-widest uppercase flex items-center gap-2">
+    <div className="px-12 py-16 bg-white flex-1 border-t border-gray-50">
+      <div className="flex justify-between items-center mb-10">
+        <div>
+          <h2 className="text-3xl font-black tracking-tight text-[#1a1a1a]">Featured Products</h2>
+          <p className="text-gray-400 text-sm font-medium mt-1">Carefully selected for maximum performance.</p>
+        </div>
+        <div className="px-6 py-2.5 bg-gray-50 border border-gray-100 rounded-full text-xs font-black text-gray-800 tracking-widest uppercase flex items-center gap-2">
           View All <ArrowRight className="w-4 h-4" />
         </div>
       </div>
       <div className="grid grid-cols-4 gap-8">
-        {[
-          { name: "Luminous Serum", price: "₹3,499", img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=400" },
-          { name: "Velvet Matte", price: "₹1,899", img: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?q=80&w=400" },
-          { name: "Aura Essence", price: "₹4,299", img: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?q=80&w=400" },
-          { name: "Silk Primer", price: "₹2,299", img: "https://images.unsplash.com/photo-1599305090598-fe179d501227?q=80&w=400" },
-        ].map((item, i) => (
-          <div key={i} className="flex flex-col gap-4 group">
-            <div className="aspect-[4/5] rounded-2xl bg-white overflow-hidden relative border border-[#E8E1DA] group-hover:border-[#D4A373]/50 transition-colors shadow-sm">
-              <img src={item.img} className="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-all duration-700" />
-              <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-white/90 to-transparent translate-y-1/2 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300">
-                <div className="w-full py-3 bg-[#1A1A1A] text-white text-center font-bold tracking-widest text-sm rounded-lg">
-                  QUICK ADD
+        {PREMIUM_PRODUCTS.map((item, i) => (
+          <div key={i} className="flex flex-col gap-5 group">
+            <div className="aspect-[4/5] rounded-[2rem] bg-gray-50 overflow-hidden relative border border-gray-100 group-hover:border-brand-primary/40 transition-all duration-500 shadow-sm group-hover:shadow-xl group-hover:shadow-brand-primary/5">
+              {item.badge && (
+                <div className="absolute top-4 left-4 z-20 px-3 py-1 bg-white/90 backdrop-blur-md rounded-full text-[9px] font-black tracking-widest uppercase text-brand-darkest border border-gray-100 shadow-sm">
+                   {item.badge}
+                </div>
+              )}
+              <img src={item.img} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000 ease-out" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="absolute inset-x-5 bottom-5 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+                <div className="w-full py-4 bg-[#1a1a1a] text-white text-center font-black tracking-widest text-[10px] rounded-2xl shadow-2xl uppercase">
+                  Add to Cart
                 </div>
               </div>
             </div>
-            <div>
-               <div className="text-lg font-bold tracking-wider text-[#1A1A1A]">{item.name}</div>
-               <div className="text-[#D4A373] font-bold mt-1">{item.price}</div>
+            <div className="px-2">
+               <div className="text-[10px] font-black text-brand-primary uppercase tracking-widest mb-1">{item.tag}</div>
+               <div className="text-lg font-bold tracking-tight text-[#1a1a1a]">{item.name}</div>
+               <div className="flex items-center gap-3 mt-1.5">
+                  <div className="text-[#1a1a1a] font-black text-xl">{item.price}</div>
+                  <div className="text-gray-300 line-through text-sm font-bold">{item.oldPrice}</div>
+               </div>
             </div>
           </div>
         ))}
@@ -90,66 +135,70 @@ const FuturisticStoreDesktopUI = () => (
 );
 
 const FuturisticStoreMobileUI = () => (
-  <div className="w-full h-full bg-[#FCFBF9] flex flex-col font-sans select-none pointer-events-none text-[#2C2C2C] relative">
-    
-    {/* Floating Notification Popup */}
+  <div className="w-full h-full bg-white flex flex-col font-sans select-none pointer-events-none text-[#1a1a1a] relative">
+    {/* Floating Success Notification */}
     <motion.div 
       animate={{ y: [-60, 10, 10, 10, -60], opacity: [0, 1, 1, 1, 0] }}
       transition={{ duration: 6, ease: "easeInOut", repeat: Infinity, repeatDelay: 2 }}
-      className="absolute top-4 left-3 right-3 bg-white/95 backdrop-blur-xl border border-[#E8E1DA] rounded-2xl p-3 z-50 flex items-center gap-3 shadow-[0_10px_30px_rgba(0,0,0,0.05)]"
+      className="absolute top-4 left-3 right-3 bg-white/95 backdrop-blur-xl border border-gray-100 rounded-2xl p-3 z-50 flex items-center gap-3 shadow-[0_15px_35px_rgba(0,0,0,0.08)]"
     >
-       <div className="w-8 h-8 bg-[#D4A373]/10 rounded-xl flex items-center justify-center text-sm shadow-sm border border-[#D4A373]/20">
-          🛍️
+       <div className="w-9 h-9 bg-brand-primary/10 rounded-xl flex items-center justify-center text-lg shadow-sm border border-brand-primary/20">
+          ✨
        </div>
        <div className="flex flex-col">
-          <div className="text-xs font-black text-[#D4A373] leading-tight">Order Received</div>
-          <div className="text-[9px] text-[#2C2C2C]/50">Just now via Stripe</div>
+          <div className="text-xs font-black text-brand-darkest leading-tight">Order Proccessed</div>
+          <div className="text-[9px] text-gray-500">Just arrived from New York</div>
        </div>
     </motion.div>
 
-    {/* Header */}
-    <div className="pt-10 pb-4 px-5 flex justify-between items-center bg-white/90 backdrop-blur-md z-40 relative border-b border-[#E8E1DA]">
-       <div className="flex gap-2 items-center">
-          <div className="w-5 h-5 bg-[#D4A373] rounded-full shadow-sm" />
-          <div className="text-sm font-black tracking-widest text-[#1A1A1A]">V E L V E T</div>
+    {/* Compact Header */}
+    <div className="pt-10 pb-4 px-6 flex justify-between items-center bg-white/90 backdrop-blur-xl z-40 relative border-b border-gray-50">
+       <div className="flex gap-2.5 items-center">
+          <div className="w-6 h-6 bg-brand-primary rounded-lg flex items-center justify-center font-black text-xs">S</div>
+          <div className="text-[13px] font-black tracking-tight text-[#1a1a1a]">course.qzz.io</div>
        </div>
-       <div className="w-8 h-8 rounded-full flex justify-center items-center relative">
-          <div className="absolute top-1 right-1 w-2 h-2 bg-[#D4A373] rounded-full animate-pulse" />
-          <LayoutTemplate className="w-5 h-5 text-[#1A1A1A]" />
+       <div className="flex items-center gap-4">
+          <div className="relative">
+             <div className="absolute -top-1.5 -right-1.5 w-4 h-4 bg-brand-primary text-brand-darkest flex items-center justify-center rounded-full text-[8px] font-bold">1</div>
+             <Zap className="w-4.5 h-4.5 text-gray-800" />
+          </div>
+          <div className="w-2 h-2 rounded-full bg-brand-primary" />
        </div>
     </div>
 
-    {/* Scrollable Body */}
+    {/* Infinite scroll items */}
     <motion.div className="flex-1 overflow-hidden relative">
-       {/* Inner scroll container */}
        <motion.div 
-         className="p-4 flex flex-col gap-6"
-         animate={{ y: [0, -250, 0] }}
-         transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+         className="p-5 flex flex-col gap-8"
+         animate={{ y: [0, -400, 0] }}
+         transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
        >
-          {/* Main Product Feature */}
-          <div className="w-full aspect-[4/5] bg-white rounded-3xl relative overflow-hidden border border-[#E8E1DA] shadow-sm">
-             <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=400&auto=format&fit=crop" className="absolute inset-0 w-full h-full object-cover opacity-90" />
-             <div className="absolute inset-0 bg-gradient-to-t from-white/90 via-white/20 to-transparent" />
-             <div className="absolute bottom-0 inset-x-0 p-5 flex flex-col gap-2">
-                <div className="text-[10px] bg-[#D4A373]/10 text-[#D4A373] border border-[#D4A373]/20 backdrop-blur-md px-3 py-1 rounded-full w-fit font-bold tracking-widest uppercase">Bestseller</div>
-                <div className="text-2xl font-black text-[#1A1A1A] leading-tight">LUMINOUS SERUM</div>
-                <div className="text-lg font-bold text-[#D4A373] mb-2">₹3,499</div>
-                <div className="w-full py-3.5 bg-[#1A1A1A] rounded-xl flex justify-center items-center text-white font-black tracking-widest text-xs shadow-md">
-                   ADD TO CART
+          {/* Featured Mobile Product */}
+          <div className="w-full aspect-[4/5] bg-gray-50 rounded-[2.5rem] relative overflow-hidden border border-gray-100 shadow-sm">
+             <img src="/mockup-assets/watch.png" className="absolute inset-0 w-full h-full object-cover" />
+             <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent" />
+             <div className="absolute bottom-0 inset-x-0 p-6 flex flex-col gap-2">
+                <div className="text-[9px] bg-brand-primary text-brand-darkest px-3 py-1 rounded-full w-fit font-black tracking-widest uppercase shadow-sm">Best Seller</div>
+                <div className="text-2xl font-black text-[#1a1a1a] leading-tight">APEX CHRONO</div>
+                <div className="flex items-center gap-2 mb-2">
+                   <div className="text-xl font-black text-[#1a1a1a]">₹4,999</div>
+                   <div className="text-xs text-gray-400 line-through font-bold">₹9,999</div>
+                </div>
+                <div className="w-full py-4 bg-[#1a1a1a] rounded-2xl flex justify-center items-center text-white font-black tracking-widest text-[10px] shadow-xl uppercase">
+                   Add to Cart
                 </div>
              </div>
           </div>
 
-          {/* Mini Grid */}
-          <div className="grid grid-cols-2 gap-3">
-             <div className="aspect-[3/4] bg-white rounded-2xl border border-[#E8E1DA] overflow-hidden relative shadow-sm">
-                <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?q=80&w=300&auto=format&fit=crop" className="w-full h-full object-cover opacity-90" />
-                <div className="absolute bottom-2 left-2 text-[10px] font-bold text-[#1A1A1A] bg-white/80 px-2 py-0.5 rounded backdrop-blur-sm">Velvet Matte</div>
+          {/* Simple Card Grid */}
+          <div className="grid grid-cols-2 gap-4">
+             <div className="aspect-[3/4] bg-gray-50 rounded-3xl border border-gray-50 overflow-hidden relative shadow-sm">
+                <img src="/mockup-assets/earbuds.png" className="w-full h-full object-cover" />
+                <div className="absolute bottom-3 left-3 text-[8px] font-black text-[#1a1a1a] bg-white/90 px-3 py-1.5 rounded-full backdrop-blur-sm shadow-sm">AURA PODS</div>
              </div>
-             <div className="aspect-[3/4] bg-white rounded-2xl border border-[#E8E1DA] overflow-hidden relative shadow-sm">
-                <img src="https://images.unsplash.com/photo-1599305090598-fe179d501227?q=80&w=300&auto=format&fit=crop" className="w-full h-full object-cover opacity-90" />
-                <div className="absolute bottom-2 left-2 text-[10px] font-bold text-[#1A1A1A] bg-white/80 px-2 py-0.5 rounded backdrop-blur-sm">Silk Primer</div>
+             <div className="aspect-[3/4] bg-gray-50 rounded-3xl border border-gray-50 overflow-hidden relative shadow-sm">
+                <img src="/mockup-assets/backpack.png" className="w-full h-full object-cover" />
+                <div className="absolute bottom-3 left-3 text-[8px] font-black text-[#1a1a1a] bg-white/90 px-3 py-1.5 rounded-full backdrop-blur-sm shadow-sm">NOMAD PACK</div>
              </div>
           </div>
        </motion.div>
@@ -157,34 +206,30 @@ const FuturisticStoreMobileUI = () => (
   </div>
 );
 
+
 const DesktopMockup = () => (
-  // Sized up and super glowing
-  <div className="relative w-[700px] h-[450px] bg-[#0a0a0a] rounded-t-2xl rounded-b-md border border-brand-primary/30 shadow-[0_0_50px_rgba(199,211,79,0.15)] flex flex-col overflow-hidden ring-1 ring-white/10">
-    {/* Inner glow */}
-    <div className="absolute inset-0 shadow-[inset_0_0_100px_rgba(199,211,79,0.05)] pointer-events-none z-40" />
-    
-    {/* Mac-like Header */}
-    <div className="flex items-center gap-2 px-5 py-4 bg-[#111] border-b border-brand-primary/20 shadow-sm relative z-30">
-      <div className="w-3 h-3 rounded-full bg-red-500/80" />
-      <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-      <div className="w-3 h-3 rounded-full bg-green-500/80" />
-      <div className="mx-auto w-1/3 h-2 bg-white/5 rounded-full" />
+  <div className="relative w-[700px] h-[450px] bg-[#0a0a0a] rounded-t-2xl rounded-b-md border border-white/10 shadow-[0_30px_60px_rgba(0,0,0,0.8)] flex flex-col overflow-hidden ring-1 ring-white/5">
+    {/* Screen Header */}
+    <div className="flex items-center gap-2 px-5 py-3.5 bg-[#111] border-b border-white/5 relative z-30">
+      <div className="flex gap-1.5">
+        <div className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
+        <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/80" />
+        <div className="w-2.5 h-2.5 rounded-full bg-green-500/80" />
+      </div>
+      <div className="mx-auto w-1/3 h-5 bg-white/5 rounded-md flex items-center justify-center">
+         <div className="w-20 h-1.5 bg-white/10 rounded-full" />
+      </div>
     </div>
     
     {/* Screen Body */}
-    <div className="flex-1 overflow-hidden relative bg-[#050505]">
+    <div className="flex-1 overflow-hidden relative bg-white">
        <motion.div 
-         animate={{ y: ["0%", "-30%"] }} 
-         transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
+         animate={{ y: ["0%", "-35%"] }} 
+         transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
          className="w-full"
        >
          <FuturisticStoreDesktopUI />
        </motion.div>
-    </div>
-    
-    {/* Laptop base hint */}
-    <div className="h-3 bg-[#111] w-full border-t border-brand-primary/20 relative z-30 flex justify-center">
-       <div className="w-32 h-1.5 bg-[#0a0a0a] rounded-b-md" />
     </div>
   </div>
 );
@@ -193,20 +238,19 @@ const MobileMockup = () => (
   <motion.div 
     animate={{ y: [-15, 15, -15] }}
     transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-    className="relative w-[240px] h-[500px] bg-black rounded-[40px] border-[6px] border-[#1a1a1a] shadow-[0_30px_80px_rgba(0,0,0,0.9),0_0_40px_rgba(199,211,79,0.2)] flex flex-col overflow-hidden ring-1 ring-brand-primary/30 z-30"
+    className="relative w-[240px] h-[500px] bg-[#050505] rounded-[48px] border-[8px] border-[#181818] shadow-[0_40px_100px_rgba(0,0,0,0.9),0_0_50px_rgba(199,211,79,0.1)] flex flex-col overflow-hidden ring-1 ring-white/10 z-30"
   >
-    {/* Fake Display Outline */}
-    <div className="absolute inset-0 rounded-[34px] border-[4px] border-black pointer-events-none z-30" />
-    {/* Fake Notch */}
-    <div className="absolute top-0 inset-x-0 h-6 bg-black w-[45%] mx-auto rounded-b-[14px] z-50 flex justify-center items-end pb-1.5 ">
-      <div className="w-10 h-1 bg-[#222] rounded-full" />
+    {/* Dynamic Island */}
+    <div className="absolute top-0 inset-x-0 h-8 bg-[#181818] w-[45%] mx-auto rounded-b-[18px] z-50 flex justify-center items-end pb-2">
+      <div className="w-10 h-1 bg-[#252525] rounded-full" />
     </div>
     {/* Screen Internal UI */}
-    <div className="flex-1 overflow-hidden relative bg-[#050505] rounded-[30px]">
+    <div className="flex-1 overflow-hidden relative bg-white rounded-[32px] m-1">
        <FuturisticStoreMobileUI />
     </div>
   </motion.div>
 );
+
 
 export default function Hero() {
   // Typing Effect State
@@ -274,18 +318,18 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative overflow-hidden pt-12 pb-24 px-4 md:px-8 bg-[#0a0f0a] min-h-screen flex items-center">
+    <section className="relative overflow-hidden pt-16 pb-24 md:pt-20 md:pb-32 px-4 md:px-8 bg-[#0a0f0a] min-h-screen flex items-center">
       
-      {/* Dynamic Background Glows */}
+      {/* Dynamic Background Glows - Reduced Intensity */}
       <motion.div 
-        className="absolute top-0 right-0 w-[600px] h-[600px] bg-brand-primary/10 rounded-full blur-[120px] -translate-y-1/3 translate-x-1/3"
-        animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0.8, 0.5] }}
-        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-primary/5 rounded-full blur-[150px] -translate-y-1/3 translate-x-1/3"
+        animate={{ scale: [1, 1.1, 1], opacity: [0.3, 0.5, 0.3] }}
+        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
       />
       <motion.div 
-        className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-brand-teal/20 rounded-full blur-[120px] translate-y-1/3 -translate-x-1/3"
-        animate={{ scale: [1, 1.3, 1], opacity: [0.4, 0.7, 0.4] }}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+        className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-brand-teal/10 rounded-full blur-[150px] translate-y-1/3 -translate-x-1/3"
+        animate={{ scale: [1, 1.2, 1], opacity: [0.2, 0.4, 0.2] }}
+        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut", delay: 2 }}
       />
 
       {/* Floating Particles */}
@@ -310,28 +354,31 @@ export default function Hero() {
         />
       ))}
       
-      <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-16 lg:gap-12 relative z-10 w-full mt-10">
+      <div className="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center gap-12 lg:gap-8 relative z-10 w-full">
         
         {/* Left Content */}
-        <div className="w-full lg:w-[45%] text-center lg:text-left relative z-10 flex flex-col justify-center shrink-0">
+        <div className="w-full lg:w-[48%] text-center lg:text-left relative z-10 flex flex-col justify-center shrink-0 lg:pl-4">
           <motion.div 
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
+            className="flex flex-col items-center lg:items-start"
           >
+            {/* 1. Tagline Badge */}
             <motion.div 
               initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
-              className="inline-flex items-center gap-2 bg-white/5 border border-white/10 backdrop-blur-md text-brand-primary font-bold text-[10px] sm:text-xs uppercase tracking-[0.2em] px-4 py-2 rounded-full mb-8 shadow-[0_0_15px_rgba(199,211,79,0.15)]"
+              className="inline-flex items-center gap-2 bg-white/5 border border-white/10 backdrop-blur-md text-brand-primary font-bold text-[10px] sm:text-xs uppercase tracking-[0.2em] px-4 py-2 rounded-full mb-6 shadow-[0_0_15px_rgba(199,211,79,0.1)]"
             >
               <div className="w-2 h-2 rounded-full bg-brand-primary shadow-[0_0_8px_rgba(199,211,79,0.8)] animate-pulse" />
               Premium Masterclass
             </motion.div>
 
-            <h1 className="text-4xl sm:text-5xl md:text-[52px] lg:text-[54px] xl:text-[64px] font-black leading-tight tracking-tight text-white mb-6">
+            {/* 2. Big Heading */}
+            <h1 className="text-4xl sm:text-5xl md:text-[52px] lg:text-[56px] xl:text-[68px] font-black leading-tight tracking-tight text-white mb-6">
               Build
               <br />
               <div className="min-h-[1.5em] sm:min-h-[1.2em] flex items-start justify-center lg:justify-start pt-2">
-                <span className="text-brand-primary drop-shadow-[0_0_25px_rgba(199,211,79,0.3)] bg-gradient-to-r from-brand-primary to-[#e5f073] bg-clip-text text-transparent whitespace-nowrap">
+                <span className="text-brand-primary drop-shadow-[0_0_25px_rgba(199,211,79,0.2)] bg-gradient-to-r from-brand-primary to-[#e5f073] bg-clip-text text-transparent whitespace-nowrap">
                   {text}
                 </span>
                 <motion.span 
@@ -342,74 +389,71 @@ export default function Hero() {
               </div>
             </h1>
 
-            <p className="text-lg md:text-xl text-white/60 mb-10 max-w-xl mx-auto lg:mx-0 font-medium">
-              Start your online income journey. Access the ultimate library of premium themes and templates.
+            {/* 3. Short Description */}
+            <p className="text-lg md:text-xl text-white/60 mb-10 max-w-lg lg:max-w-md font-medium leading-relaxed">
+              Learn Shopify No-Code & Build High-Converting Stores. Access the ultimate library of premium themes and templates.
             </p>
 
-            <div className="flex flex-col sm:flex-row items-center gap-6 justify-center lg:justify-start">
+            {/* 4. Combined Price + CTA Row */}
+            <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto bg-white/5 border border-white/10 p-2 sm:p-2.5 rounded-[2rem] backdrop-blur-xl mb-4 group/row transition-all duration-500 hover:bg-white/10 hover:border-white/20">
               
-              {/* Animated Price Reveal */}
-              <motion.div 
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.8, type: "spring" }}
-                className="flex items-center bg-white/5 backdrop-blur-md rounded-2xl px-6 py-4 border border-white/10 shadow-xl overflow-hidden group"
-              >
-                <div className="relative z-10 flex items-center">
-                  <span className="text-white/40 line-through text-xl font-medium mr-4">₹500</span>
-                  <div className="flex items-start">
-                    <span className="text-3xl font-black text-brand-primary mt-1">₹</span>
-                    <span className="text-5xl font-black text-white group-hover:scale-110 transition-transform duration-300">99</span>
-                  </div>
+              {/* Compact Price Info */}
+              <div className="flex items-center px-6 py-3 bg-black/40 rounded-full border border-white/5 shadow-inner">
+                <span className="text-white/30 line-through text-sm font-bold mr-3">₹499</span>
+                <div className="flex items-baseline">
+                  <span className="text-brand-primary font-black text-xs mr-0.5">₹</span>
+                  <span className="text-2xl font-black text-white">99</span>
                 </div>
-                <div className="absolute inset-0 bg-gradient-to-r from-brand-primary/0 via-brand-primary/10 to-brand-primary/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000" />
-              </motion.div>
-
-              <div className="flex flex-col items-center lg:items-start w-full sm:w-auto relative group">
-                {/* Backdrop ambient glow for button */}
-                <div className="absolute -inset-1 bg-brand-primary blur-xl opacity-40 group-hover:opacity-100 transition duration-500 rounded-full" />
-                
-                <a 
-                  href="#payment" 
-                  className="relative flex items-center justify-center gap-3 bg-brand-primary text-brand-darkest text-lg md:text-xl font-black px-10 py-5 rounded-full shadow-[0_0_20px_rgba(199,211,79,0.3)] w-full sm:w-auto overflow-hidden transition-all group-hover:scale-[1.02]"
-                >
-                  {/* Shimmer effect */}
-                  <div className="absolute inset-0 -translate-x-full group-hover:animate-[shimmer_1.5s_infinite] bg-gradient-to-r from-transparent via-white/40 to-transparent skew-x-12" />
-                  
-                  <span className="relative flex items-center gap-2">
-                    ENROLL NOW 
-                    <motion.div
-                      animate={{ x: [0, 5, 0] }}
-                      transition={{ duration: 1.5, repeat: Infinity }}
-                    >
-                      <ArrowRight strokeWidth={3} className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
-                    </motion.div>
-                  </span>
-                </a>
-                
               </div>
-            </div>
-            
-            <div className="mt-8">
-               <span className="text-xs font-bold text-white/50 flex items-center justify-center lg:justify-start gap-1 uppercase tracking-widest">
-                  <Sparkles size={12} className="text-brand-primary" />
-                  Instant Access immediately after Payment
+
+              {/* Dominant CTA Button */}
+              <a 
+                href="#payment" 
+                className="relative flex-1 sm:flex-none flex items-center justify-center gap-3 bg-brand-primary text-brand-darkest text-base md:text-lg font-black px-8 py-4 rounded-full shadow-[0_20px_40px_-12px_rgba(199,211,79,0.2)] w-full sm:w-auto overflow-hidden transition-all hover:scale-[1.02] active:scale-[0.98]"
+              >
+                <div className="absolute inset-0 -translate-x-full group-hover/row:animate-[shimmer_1.5s_infinite] bg-gradient-to-r from-transparent via-white/30 to-transparent skew-x-12" />
+                <span className="relative flex items-center gap-2">
+                  Get Instant Access
+                  <ArrowRight strokeWidth={3} className="w-5 h-5" />
                 </span>
+              </a>
             </div>
 
+            {/* Supporting Text */}
+            <p className="text-[10px] md:text-xs font-bold text-white/40 mb-10 tracking-widest uppercase">
+              Instant access after payment verification
+            </p>
+            
+            {/* 5. Trust Badges below */}
             <motion.div 
-              initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2 }}
-              className="mt-12 flex items-center justify-center lg:justify-start gap-6 border-t border-white/10 pt-8"
+               initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2 }}
+               className="w-full max-w-lg lg:max-w-none border-t border-white/10 pt-8"
             >
-              <div className="flex -space-x-4">
-                {[1, 2, 3, 4].map((i) => (
-                  <div key={i} className="w-12 h-12 rounded-full border-2 border-[#0a0f0a] overflow-hidden bg-gray-800 shadow-lg relative hover:-translate-y-2 transition-transform cursor-pointer">
-                    <img src={`https://i.pravatar.cc/100?img=${i+40}`} alt="Student" className="w-full h-full object-cover" />
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 w-full">
+                {[
+                  { label: "Instant Access", icon: "✔" },
+                  { label: "One-Time Payment", icon: "✔" },
+                  { label: "Beginner Friendly", icon: "✔" },
+                  { label: "No Hidden Charges", icon: "✔" }
+                ].map((item, i) => (
+                  <div key={i} className="flex items-center gap-2 text-[9px] md:text-[10px] font-bold text-white/50 uppercase tracking-widest whitespace-nowrap">
+                    <span className="text-brand-primary text-xs">{item.icon}</span>
+                    {item.label}
                   </div>
                 ))}
               </div>
-              <div className="text-sm font-medium text-white/60">
-                Joined by <span className="font-bold text-white">12,400+</span><br/> Students Today
+
+              <div className="flex items-center justify-center lg:justify-start gap-5 mt-8 opacity-80">
+                <div className="flex -space-x-3">
+                  {[1, 2, 3, 4].map((i) => (
+                    <div key={i} className="w-10 h-10 rounded-full border-2 border-[#0a0f0a] overflow-hidden bg-gray-800 shadow-md">
+                      <img src={`https://i.pravatar.cc/100?img=${i+40}`} alt="Student" className="w-full h-full object-cover" />
+                    </div>
+                  ))}
+                </div>
+                <div className="text-xs font-medium text-white/50 leading-tight">
+                  Joined by <span className="font-bold text-white">12,400+</span><br/> Students Today
+                </div>
               </div>
             </motion.div>
           </motion.div>
@@ -420,7 +464,7 @@ export default function Hero() {
           initial={{ opacity: 0, scale: 0.9, rotateY: -10 }}
           animate={{ opacity: 1, scale: 1, rotateY: 0 }}
           transition={{ duration: 1, type: "spring", bounce: 0.4 }}
-          className="w-full lg:w-[52%] relative mt-16 md:mt-24 lg:mt-0 perspective-[1500px] group flex justify-center lg:justify-end shrink-0"
+          className="w-full lg:w-[50%] relative mt-16 md:mt-24 lg:mt-0 perspective-[2000px] group flex justify-center lg:justify-end shrink-0"
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
         >
@@ -468,16 +512,25 @@ export default function Hero() {
             {/* Floating Glass Overlay Info */}
             <motion.div 
               style={{ transform: "translateZ(100px)" }}
-              className="absolute -bottom-2 -left-2 md:bottom-12 md:-left-4 bg-white/10 backdrop-blur-xl border border-white/20 p-3 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] flex items-center gap-3 w-max max-w-[280px] z-30 group-hover:border-white/40 transition-colors"
+              className="absolute -bottom-6 -left-2 md:bottom-8 md:-left-12 bg-brand-darkest/80 backdrop-blur-2xl border border-white/10 p-4 rounded-3xl shadow-[0_30px_60px_rgba(0,0,0,0.5)] flex flex-col gap-3 min-w-[240px] z-30 group-hover:border-brand-primary/30 transition-all duration-500"
+              animate={{ y: [0, -10, 0] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
             >
-              <div className="w-8 h-8 md:w-10 md:h-10 bg-brand-primary rounded-xl flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(199,211,79,0.5)]">
-                 <Zap className="text-brand-darkest w-4 h-4 md:w-5 md:h-5 fill-brand-darkest" />
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 bg-brand-primary rounded-2xl flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(199,211,79,0.4)]">
+                   <LayoutTemplate className="text-brand-darkest w-5 h-5" />
+                </div>
+                <div>
+                   <h4 className="text-white font-black text-xs uppercase tracking-widest">Premium Templates</h4>
+                   <p className="text-brand-primary font-bold text-[9px] uppercase tracking-[0.2em]">Ready to Launch</p>
+                </div>
               </div>
-              <div className="pr-1">
-                <h4 className="text-white font-bold text-[10px] md:text-[11px] mb-0.5 leading-tight bg-gradient-to-r from-white to-white/70 bg-clip-text text-transparent">Built in under 2 hours without coding</h4>
-                <p className="text-white/60 text-[8px] md:text-[9px] leading-tight">Design premium stores effortlessly.</p>
-              </div>
+              <div className="h-px bg-white/10 w-full" />
+              <p className="text-white/70 text-[11px] leading-relaxed font-medium">
+                Create high-end Shopify stores like this <span className="text-white font-bold">without writing a single line of code.</span>
+              </p>
             </motion.div>
+
 
           </motion.div>
         </motion.div>
