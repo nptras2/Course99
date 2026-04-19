@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 import UrgencyBar from './components/UrgencyBar'
 import Hero from './components/Hero'
 import Marquee from './components/Marquee'
@@ -23,6 +24,7 @@ function App() {
       <ClientAcquisition />
       <Pricing />
       <Footer />
+      <SpeedInsights />
     </main>
   )
 }
