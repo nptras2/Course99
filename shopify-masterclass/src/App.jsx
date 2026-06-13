@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Analytics } from '@vercel/analytics/react'
 import UrgencyBar from './components/UrgencyBar'
 import Hero from './components/Hero'
 import Marquee from './components/Marquee'
@@ -23,6 +24,7 @@ function App() {
       <ClientAcquisition />
       <Pricing />
       <Footer />
+      <Analytics />
     </main>
   )
 }
